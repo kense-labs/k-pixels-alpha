@@ -1,6 +1,6 @@
 package {
     name = "pixels_alpha"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1425 K 透明度合成 (图形与媒体 / 图像处理)"
