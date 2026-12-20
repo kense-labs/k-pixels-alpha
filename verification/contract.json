@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K Porter-Duff Src-Over 透明度合成算子，支持直通与预乘 Alpha 模式，校验预乘色值不超 Alpha 不变量。",
+  "domain": "源/目标色值与 Alpha 边界、预乘模式合法性共 32 组合成验证。",
+  "mutant": [
+    "    if req.premultiplied && (req.src_c > req.src_a || req.dst_c > req.dst_a) {",
+    "    if req.premultiplied && req.src_c > req.src_a + 10 {"
+  ]
+}
