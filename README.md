@@ -1,6 +1,6 @@
 # k-pixels-alpha
 
-K1425 · 透明度合成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1425 · 透明度合成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 纯 K Porter-Duff Src-Over 透明度合成算子，支持直通与预乘 Alpha 模式，校验预乘色值不超 Alpha 不变量。
 
@@ -11,7 +11,7 @@ K1425 · 透明度合成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pixels_alpha;`：
 
 ```sh
-k add kense-labs/k-pixels-alpha --version "^0.1.0"
+k add kense-labs/k-pixels-alpha --version "^0.1.1"
 k lock
 k audit
 ```
