@@ -1,4 +1,4 @@
-namespace core;
+namespace pixels_alpha_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace pixels_alpha;
 
 import std;
-import .internal.core;
+import .internal.pixels_alpha_core;
 
 struct BlendInput {
     src_c:         i64  = 0,
@@ -32,14 +32,14 @@ fn blend_over(req: BlendInput&) -> BlendOutput {
     if req.premultiplied && (req.src_c > req.src_a || req.dst_c > req.dst_a) {
         return BlendOutput { ok: false, rc: 2, .. };
     }
-    let oa = core::out_alpha(req.src_a, req.dst_a);
+    let oa = pixels_alpha_core::out_alpha(req.src_a, req.dst_a);
     var oc: i64 = 0;
     if req.premultiplied {
-        oc = core::blend_premul(req.src_c, req.src_a, req.dst_c, req.dst_a);
+        oc = pixels_alpha_core::blend_premul(req.src_c, req.src_a, req.dst_c, req.dst_a);
     } else {
         let psc = (req.src_c * req.src_a + 127) / 255;
         let pdc = (req.dst_c * req.dst_a + 127) / 255;
-        let poc = core::blend_premul(psc, req.src_a, pdc, req.dst_a);
+        let poc = pixels_alpha_core::blend_premul(psc, req.src_a, pdc, req.dst_a);
         oc = if oa == 0 { 0 } else { min(255, (poc * 255 + oa / 2) / oa) };
     }
     return BlendOutput { ok: true, rc: 0, out_c: min(255, oc), out_a: min(255, oa) };
