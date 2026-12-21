@@ -18,14 +18,14 @@ struct BlendOutput {
     out_a: i64  = 0,
 }
 
-fn alpha_diagnostic(rc: i64) -> const u8[:] {
+inline fn alpha_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "channel_out_of_range"; }
     if rc == 2 { return "premultiplied_color_exceeds_alpha"; }
     return "unknown_error";
 }
 
-fn blend_over(req: BlendInput&) -> BlendOutput {
+inline fn blend_over(req: BlendInput&) -> BlendOutput {
     if req.src_c < 0 || req.src_c > 255 || req.src_a < 0 || req.src_a > 255 || req.dst_c < 0 || req.dst_c > 255 || req.dst_a < 0 || req.dst_a > 255 {
         return BlendOutput { ok: false, rc: 1, .. };
     }
